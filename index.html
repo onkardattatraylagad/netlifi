@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess The Number Game</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:#0f172a; color:white; display:flex; justify-content:center; align-items:center; height:100vh;">
+
+    <div style="background:#1e293b; padding:40px; border-radius:15px; width:350px; text-align:center;">
+
+        <h1 style="color:#38bdf8;">Guess The Number</h1>
+
+        <p>Guess a number between 1 to 100</p>
+
+        <input 
+            type="number" 
+            id="guess"
+            placeholder="Enter number"
+            style="width:90%; padding:12px; border:none; border-radius:8px; margin-top:15px;"
+        >
+
+        <br><br>
+
+        <button 
+            onclick="checkGuess()"
+            style="padding:12px 25px; background:#38bdf8; border:none; border-radius:8px; font-weight:bold; cursor:pointer;"
+        >
+            Check
+        </button>
+
+        <h2 id="result" style="margin-top:25px;"></h2>
+
+        <p id="attempts"></p>
+
+    </div>
+
+<script>
+
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let count = 0;
+
+    function checkGuess() {
+
+        let userGuess = Number(document.getElementById("guess").value);
+
+        count++;
+
+        if(userGuess === randomNumber){
+            document.getElementById("result").innerHTML = "🎉 Correct Guess!";
+        }
+
+        else if(userGuess > randomNumber){
+            document.getElementById("result").innerHTML = "📈 Too High!";
+        }
+
+        else{
+            document.getElementById("result").innerHTML = "📉 Too Low!";
+        }
+
+        document.getElementById("attempts").innerHTML =
+            "Attempts: " + count;
+    }
+
+</script>
+
+</body>
+</html>
